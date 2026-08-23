@@ -5,10 +5,13 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\TableController as AdminTableController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ProfileController;
+use App\Models\RestaurantTable;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('welcome', [
+        'tables' => RestaurantTable::query()->where('is_active', true)->orderBy('number')->get(),
+    ]);
 })->name('home');
 
 Route::get('/dashboard', function () {

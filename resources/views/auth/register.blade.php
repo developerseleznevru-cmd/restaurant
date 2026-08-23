@@ -52,7 +52,7 @@
             </a>
 
             <x-primary-button class="ms-4">
-                {{ __('Зарегистрироваться') }}
+                {{ __('Создать аккаунт') }}
             </x-primary-button>
         </div>
     </form>

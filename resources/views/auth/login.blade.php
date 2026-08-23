@@ -40,7 +40,7 @@
             @endif
 
             <x-primary-button class="ms-3">
-                {{ __('Войти') }}
+                {{ __('Войти в аккаунт') }}
             </x-primary-button>
         </div>
     </form>

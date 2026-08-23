@@ -38,8 +38,8 @@
         </header>
 
         <main>
-            <section class="bg-gradient-to-b from-royal-900 to-royal-950">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+            <section class="bg-gradient-to-b from-royal-800 via-royal-900 to-royal-950 min-h-[64vh] flex items-center">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 w-full text-center">
                     <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white">Ресторан «Зимний сад»</h1>
                     <p class="mt-4 text-lg text-gray-300 max-w-2xl mx-auto">
                         Уютная атмосфера зимнего сада: живые растения, тёплый свет и авторская кухня.
@@ -57,14 +57,40 @@
                                 </a>
                             @endif
                         @else
-                            <a href="{{ route('register') }}" class="bg-gold-500 text-royal-950 font-semibold px-6 py-3 rounded-md hover:bg-gold-400">
+                            <a href="{{ route('register') }}" class="bg-gold-500 text-royal-950 font-semibold px-6 py-3 rounded-md hover:bg-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:ring-offset-2 focus:ring-offset-royal-950">
                                 Забронировать столик
                             </a>
-                            <a href="{{ route('login') }}" class="border border-royal-600 text-gray-200 font-semibold px-6 py-3 rounded-md hover:bg-royal-800">
+                            <a href="{{ route('login') }}" class="border border-royal-600 text-gray-200 font-semibold px-6 py-3 rounded-md hover:bg-royal-800 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:ring-offset-2 focus:ring-offset-royal-950">
                                 Войти
                             </a>
                         @endauth
                     </div>
+                </div>
+            </section>
+
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white text-center">Наши столы</h2>
+                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    @forelse ($tables as $table)
+                        <div class="bg-royal-900 border border-royal-700 rounded-xl shadow-sm overflow-hidden flex flex-col">
+                            @if ($table->image_url)
+                                <img src="{{ $table->image_url }}" alt="Стол №{{ $table->number }}" class="h-48 w-full object-cover">
+                            @else
+                                <div class="h-48 bg-royal-800"></div>
+                            @endif
+                            <div class="p-6 flex flex-col flex-1">
+                                <h3 class="font-bold text-white text-lg">Стол №{{ $table->number }}</h3>
+                                <p class="mt-2 text-gray-300 text-sm">{{ $table->seats }} мест · {{ $table->location }}</p>
+                                <div class="mt-auto pt-6">
+                                    <a href="{{ route('bookings.create') }}" class="block text-center bg-gold-500 text-royal-950 font-semibold px-4 py-2 rounded-md hover:bg-gold-400">
+                                        Забронировать
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-gray-300 col-span-full text-center">Столы пока не добавлены.</p>
+                    @endforelse
                 </div>
             </section>
 

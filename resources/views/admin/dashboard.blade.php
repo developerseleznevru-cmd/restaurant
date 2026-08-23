@@ -101,6 +101,35 @@
                     </div>
                 </div>
             </div>
+
+            <div class="mt-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-semibold text-white text-lg">Наши столы</h3>
+                    <a href="{{ route('admin.tables.index') }}" class="text-sm text-gold-400 hover:text-gold-300 underline">Управление столами</a>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    @forelse ($tables as $table)
+                        <div class="bg-royal-900 border border-royal-700 rounded-xl shadow-sm overflow-hidden flex flex-col">
+                            @if ($table->image_url)
+                                <img src="{{ $table->image_url }}" alt="Стол №{{ $table->number }}" class="h-40 w-full object-cover">
+                            @else
+                                <div class="h-40 bg-royal-800"></div>
+                            @endif
+                            <div class="p-5 flex flex-col flex-1">
+                                <h4 class="font-bold text-white">Стол №{{ $table->number }}</h4>
+                                <p class="mt-2 text-gray-300 text-sm">{{ $table->seats }} мест · {{ $table->location }}</p>
+                                <div class="mt-auto pt-4">
+                                    <a href="{{ route('admin.tables.edit', $table) }}" class="block text-center bg-gold-500 text-royal-950 font-semibold px-4 py-2 rounded-md hover:bg-gold-400">
+                                        Редактировать
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-gray-300 col-span-full text-center">Столы пока не добавлены.</p>
+                    @endforelse
+                </div>
+            </div>
         </div>
     </div>
 </x-app-layout>

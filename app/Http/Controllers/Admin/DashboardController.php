@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\BookingStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Models\RestaurantTable;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -41,6 +42,7 @@ class DashboardController extends Controller
                 ->mapWithKeys(fn (int $day) => [
                     now()->addDays($day)->toDateString() => $upcoming->get(now()->addDays($day)->toDateString(), collect())->count(),
                 ]),
+            'tables' => RestaurantTable::query()->where('is_active', true)->orderBy('number')->get(),
         ]);
     }
 }

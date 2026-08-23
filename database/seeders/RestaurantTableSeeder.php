@@ -21,6 +21,7 @@ class RestaurantTableSeeder extends Seeder
             ['number' => 9, 'seats' => 4, 'location' => 'Терраса'],
             ['number' => 10, 'seats' => 8, 'location' => 'VIP-кабинет'],
             ['number' => 11, 'seats' => 10, 'location' => 'VIP-кабинет'],
+            ['number' => 12, 'seats' => 6, 'location' => 'VIP-кабинет'],
         ];
 
         foreach ($tables as $table) {
