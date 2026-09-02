@@ -1,58 +1,184 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Зимний сад — Система бронирования столов
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Современная система онлайн-бронирования для ресторана с полным управлением через админ-панель.
 
-## About Laravel
+## 🚀 Быстрый старт
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 1. Запуск контейнеров
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+docker compose up -d
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Подождите 30–60 секунд, пока MySQL не станет healthy. Проверить статус:
 
-## Contributing
+```bash
+docker compose ps
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 2. Миграции базы данных
 
-## Code of Conduct
+```bash
+php artisan migrate --force
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 3. Запуск сервера
 
-## Security Vulnerabilities
+```bash
+php artisan serve --port=8080
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Приложение доступно по адресу: **http://127.0.0.1:8080**
 
-## License
+## 📋 Функциональность
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Для гостей
+- Просмотр доступных столов с фотографиями
+- Бронирование на выбранную дату и время
+- Отмена бронирования
+- Подтверждение по email
+
+### Для администратора
+- Управление столами (добавление, редактирование, удаление)
+- Загрузка уникальных фотографий для каждого стола
+- Управление бронированиями
+- Аналитика по загрузке
+
+## 🛠 Технологический стек
+
+- **Backend**: Laravel 13, PHP 8.3
+- **База данных**: MySQL 8.0 (Docker)
+- **Frontend**: Tailwind CSS v4, Alpine.js
+- **Контейнеризация**: Docker Compose
+- **Email**: SMTP (настраивается в .env)
+
+## 📁 Структура проекта
+
+```
+restaurant/
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── BookingController.php
+│   │   └── Admin/
+│   │       ├── DashboardController.php
+│   │       └── TableController.php
+│   └── Models/
+│       ├── Booking.php
+│       ├── RestaurantTable.php
+│       └── User.php
+├── database/
+│   └── migrations/
+│       ├── 2026_08_23_000001_add_image_to_restaurant_tables_table.php
+│       └── ... (остальные миграции)
+├── resources/
+│   ├── views/
+│   │   ├── welcome.blade.php
+│   │   ├── bookings/
+│   │   └── admin/
+│   ├── css/app.css
+│   └── js/app.js
+├── storage/
+│   └── app/public/tables/     # Фотографии столов
+├── docker-compose.yml
+└── .env.example
+```
+
+## ⚙️ Конфигурация
+
+### 1. Копирование .env
+
+```bash
+cp .env.example .env
+```
+
+### 2. Генерация ключа
+
+```bash
+php artisan key:generate
+```
+
+### 3. Настройка .env
+
+Обязательные параметры:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=zimny-sad-mysql
+DB_PORT=33066
+DB_DATABASE=zimny_sad
+DB_USERNAME=root
+DB_PASSWORD=secret
+
+APP_URL=http://127.0.0.1:8080
+
+MAIL_MAILER=smtp
+MAIL_HOST=your-smtp-host
+MAIL_PORT=587
+MAIL_USERNAME=your-email
+MAIL_PASSWORD=your-password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=no-reply@zimsad.ru
+MAIL_FROM_NAME="Зимний сад"
+```
+
+> **Важно**: MySQL работает на порту **33066** (не 3306) из-за конфликта с Hyper-V/WSL.
+
+## 🖼 Фотографии столов
+
+- Для каждого стола загружено уникальное квадратное фото 800×800 px
+- Источник: Wikimedia Commons (CC лицензии)
+- Хранение: `storage/app/public/tables/`
+- Привязка: путь сохраняется в БД в поле `image` таблицы `restaurant_tables`
+
+### Добавить фото для нового стола
+
+1. Зайдите в админку: http://127.0.0.1:8080/admin
+2. Перейдите в «Управление столами»
+3. Нажмите «Добавить стол»
+4. Заполните данные и загрузите фото
+
+## 🎨 Дизайн и UI
+
+- **Цветовая палитра**: тёмно-фиолетовый + золотой акцент
+- **Шрифт**: увеличен до 1.25rem глобально
+- **Баннер на главной**: высота 64vh, градиент
+- **Кнопки**: стилизованы в royal/gold цветах
+- **Адаптивность**: полная поддержка мобильных устройств
+
+## 🔐 Аутентификация
+
+- Регистрация и вход пользователей
+- Подтверждение email
+- Русскоязычные формы и сообщения
+- Разделение ролей: гость / администратор
+
+## 📧 Email уведомления
+
+- Подтверждение регистрации
+- Подтверждение бронирования
+- Отмена бронирования
+
+Шаблоны переведены на русский язык и стилизованы под бренд.
+
+## 🚦 Автозапуск (Windows)
+
+Создана запланированная задача **ZimnySad-WebServer**:
+- Запускается при входе в систему
+- Выполняет: `php artisan serve --port=8080`
+- Проверяет, свободен ли порт
+
+## 🐛 Известные проблемы
+
+- **Docker не запускается**: убедитесь, что Docker Desktop запущен и путь добавлен в PATH
+- **Порт 8080 занят**: используйте другой порт: `php artisan serve --port=8081`
+- **Фотографии не отображаются**: выполните `php artisan storage:link`
+
+## 📞 Поддержка
+
+Для вопросов и предложений:
+- Проверьте логи: `docker compose logs -f`
+- Artisan команды: `php artisan --help`
+
+---
+
+**Приятной работы с системой бронирования «Зимний сад»!** 🌿
